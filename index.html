@@ -75,12 +75,21 @@ summary{color:var(--ac)}
 .mt.sel{border-color:#fff;transform:scale(1.05)}
 .yn{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:10px}.yn b{font-size:1.6rem;min-width:84px;text-align:center}.yn button{padding:6px 18px;font-size:1.2rem}
 .sy{display:flex;gap:8px;margin-bottom:12px}.sy div{flex:1;background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:10px 4px;text-align:center}.sy small{display:block;color:var(--mu);font-size:.72rem}.sy b{font-size:1.05rem}
-.cc .nb{position:absolute;bottom:3px;left:4px;background:#ffd54a;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 2px 6px rgba(0,0,0,.45)}
-.cc .pm{position:absolute;top:2px;left:4px;font-size:.6rem;font-style:normal;opacity:.9;pointer-events:none}
+
+
 .cc.t13d{background:linear-gradient(135deg,#fff6bf 0%,#f7d34f 16%,#b9800f 38%,#ffeaa0 52%,#e2aa22 70%,#8f5d03 100%)!important;color:#3a2200!important;box-shadow:inset 0 0 0 2px #fff8cf,inset 0 -6px 10px rgba(110,66,0,.45),inset 0 5px 8px rgba(255,255,255,.55),0 0 0 2px #ffe27a,0 0 16px rgba(255,210,80,.85)}
-.cc .cn{position:absolute;bottom:2px;right:3px;width:26px;height:26px;line-height:0;font-style:normal;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}.cc .cn svg{width:100%;height:100%;display:block}.cc .cn~.ml{right:31px}
-.cc .pq{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);font-size:.55rem;font-style:normal;font-weight:700;letter-spacing:.1px;opacity:.8;line-height:1;pointer-events:none;white-space:nowrap}
-.cc .ml{position:absolute;bottom:3px;right:4px;width:13px;height:21px;line-height:0;font-style:normal;opacity:.95}.cc .ml svg{width:100%;height:100%;display:block}.cc .ml.rd{opacity:.4;display:block;padding:0;border:0;gap:0}.cc .nb~.ml{right:4px}
+.cc .tl{position:absolute;top:2px;left:2px;display:flex;align-items:center;gap:1px;pointer-events:none}
+.cc .nb{background:#ffd54a;border-radius:50%;width:13px;height:13px;display:flex;align-items:center;justify-content:center;font-size:.5rem;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.cc .pm{font-size:.5rem;font-style:normal;opacity:.9}
+.cc .bt{position:absolute;left:1px;right:2px;bottom:2px;display:flex;align-items:flex-end;justify-content:flex-end;gap:1px;pointer-events:none}
+.cc .bt>*{flex:0 0 auto}
+.cc .cn{width:19px;height:19px;line-height:0;font-style:normal;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.cc .pq{flex:1 1 0!important;min-width:0;text-align:center;font-size:.55rem;font-style:normal;font-weight:700;letter-spacing:.1px;opacity:.8;line-height:1.05;white-space:nowrap;padding-bottom:1px}
+.cc .pq.p2{font-size:.44rem;letter-spacing:0;text-align:left;padding-left:1px}
+.cc .ml{width:10px;height:18px;line-height:0;font-style:normal;opacity:.95}
+.cc .cn svg{width:100%;height:100%;display:block}
+
+.cc .ml svg{width:100%;height:100%;display:block}.cc .ml.rd{opacity:.4;display:block;padding:0;border:0;gap:0}
 .ni{padding:9px 4px;border-top:1px solid var(--bd);cursor:pointer;line-height:1.35}.ni b{color:#ffd54a;margin-right:6px}
 </style></head><body>
 <header id="tb"><button id="mb" aria-label="Menu">☰</button><span id="pt">Mese</span><span id="bd" class="bdg"></span></header>
@@ -193,7 +202,7 @@ const CD=["R","1","2","3","C","1+","2+","3+","P","F","FI","PS1","PS2","PS3","M1"
 function cal(){const [y,m]=$("ym").value.split("-").map(Number),f=new Date(y,m-1,1),o=(f.getDay()+6)%7,st=new Date(y,m-1,1-o),w=Math.ceil((o+new Date(y,m,0).getDate())/7),iso=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"),td=iso(new Date());let h="";
 ["L","M","M","G","V","S","D"].forEach(l=>h+=`<div class="hd">${l}</div>`);
 for(let i=0;i<w*7;i++){const x=new Date(st);x.setDate(st.getDate()+i);const k=iso(x),dd=S.d[k]||{},s=dd.s||"",c=s?"k"+((/^[123]\+?$/.test(s)||s=="C")?s[0]:s=="R"?"R":/^(M|INF)[123]$/.test(s)?"M":"P"):"";
-h+=`<div class="cc ${c}${s.length>2?" l3":s.length>1?" l2":""}${x.getMonth()!=m-1?" o":""}${k==td?" t":""}${t13k(k)?" t13d":""}${x.getDay()==0||fnm(k)||dd.h?" su":""}" data-k="${k}"><i>${x.getDate()}</i>${s||"–"}${dd.l?"<sup>*</sup>":""}${dd.n?"<span class=\"nb\">📝</span>":""}${t13k(k)?COIN0:vlk(k)?COINE:""}${({c:"<em class=\"ml\" title=\"Pasto completo\"><svg viewBox=\"5 1 13 22\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M6 2h1.2v6h1.2V2h1.2v6h1.2V2H12v7a3 3 0 0 1-2.4 2.9V22H8.4V11.9A3 3 0 0 1 6 9z\"/><path fill=\"currentColor\" d=\"M16 2c-1.8 1.4-2.8 3.8-2.8 6.5 0 1.6.6 2.6 1.6 3.2V22h2.4V2z\"/></svg></em>",r:"<em class=\"ml rd\" title=\"Pasto ridotto\"><svg viewBox=\"5 1 13 22\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M6 2h1.2v6h1.2V2h1.2v6h1.2V2H12v7a3 3 0 0 1-2.4 2.9V22H8.4V11.9A3 3 0 0 1 6 9z\"/><path fill=\"currentColor\" d=\"M16 2c-1.8 1.4-2.8 3.8-2.8 6.5 0 1.6.6 2.6 1.6 3.2V22h2.4V2z\"/></svg></em>"})[mealOk(k)?dd.p:""]||""}${dd.q&&postOk(k)?`<em class="pq">${qT(dd)}</em>`:""}${pnH(k)>0?`<em class="pm">⏱</em>`:""}</div>`}
+h+=`<div class="cc ${c}${s.length>2?" l3":s.length>1?" l2":""}${x.getMonth()!=m-1?" o":""}${k==td?" t":""}${t13k(k)?" t13d":""}${x.getDay()==0||fnm(k)||dd.h?" su":""}" data-k="${k}"><i>${x.getDate()}</i>${s||"–"}${dd.l?"<sup>*</sup>":""}${(pnH(k)>0||dd.n)?`<div class="tl">${pnH(k)>0?`<em class="pm">⏱</em>`:""}${dd.n?"<span class=\"nb\">📝</span>":""}</div>`:""}<div class="bt">${dd.q&&postOk(k)?`<em class="pq${qL(dd).length>1?" p2":""}">${qL(dd).join("<br>")}</em>`:""}${({c:"<em class=\"ml\" title=\"Pasto completo\"><svg viewBox=\"5 1 13 22\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M6 2h1.2v6h1.2V2h1.2v6h1.2V2H12v7a3 3 0 0 1-2.4 2.9V22H8.4V11.9A3 3 0 0 1 6 9z\"/><path fill=\"currentColor\" d=\"M16 2c-1.8 1.4-2.8 3.8-2.8 6.5 0 1.6.6 2.6 1.6 3.2V22h2.4V2z\"/></svg></em>",r:"<em class=\"ml rd\" title=\"Pasto ridotto\"><svg viewBox=\"5 1 13 22\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M6 2h1.2v6h1.2V2h1.2v6h1.2V2H12v7a3 3 0 0 1-2.4 2.9V22H8.4V11.9A3 3 0 0 1 6 9z\"/><path fill=\"currentColor\" d=\"M16 2c-1.8 1.4-2.8 3.8-2.8 6.5 0 1.6.6 2.6 1.6 3.2V22h2.4V2z\"/></svg></em>"})[mealOk(k)?dd.p:""]||""}${t13k(k)?COIN0:vlk(k)?COINE:""}</div></div>`}
 let nl="";for(let d=1;d<=new Date(y,m,0).getDate();d++){const k=iso(new Date(y,m-1,d)),nn=(S.d[k]||{}).n;if(nn)nl+=`<div class="ni" data-k="${k}"><b>${String(d).padStart(2,"0")}/${String(m).padStart(2,"0")}</b> ${esc(nn)}</div>`}
 const ne=$("nl");if(ne){ne.style.display=nl?"block":"none";ne.innerHTML=nl?`<div class="sech" style="margin:0 0 4px"><b>📝 Note del mese</b><span>tocca per aprire</span></div>`+nl:""}
 $("cal").innerHTML=`<div class="cg">${h}</div>`}
